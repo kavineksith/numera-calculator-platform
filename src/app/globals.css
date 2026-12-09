@@ -1,0 +1,231 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "../styles/themes.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  /* CFG-03 fix: self-contained system font stack (no next/font/google network fetch) */
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+:root {
+  --radius: 0.625rem;
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.145 0 0);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.145 0 0);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.145 0 0);
+  --primary: oklch(0.205 0 0);
+  --primary-foreground: oklch(0.985 0 0);
+  --secondary: oklch(0.97 0 0);
+  --secondary-foreground: oklch(0.205 0 0);
+  --muted: oklch(0.97 0 0);
+  --muted-foreground: oklch(0.556 0 0);
+  --accent: oklch(0.97 0 0);
+  --accent-foreground: oklch(0.205 0 0);
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: oklch(0.922 0 0);
+  --input: oklch(0.922 0 0);
+  --ring: oklch(0.708 0 0);
+  --chart-1: oklch(0.646 0.222 41.116);
+  --chart-2: oklch(0.6 0.118 184.704);
+  --chart-3: oklch(0.398 0.07 227.392);
+  --chart-4: oklch(0.828 0.189 84.429);
+  --chart-5: oklch(0.769 0.188 70.08);
+  --sidebar: oklch(0.985 0 0);
+  --sidebar-foreground: oklch(0.145 0 0);
+  --sidebar-primary: oklch(0.205 0 0);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.97 0 0);
+  --sidebar-accent-foreground: oklch(0.205 0 0);
+  --sidebar-border: oklch(0.922 0 0);
+  --sidebar-ring: oklch(0.708 0 0);
+}
+
+.dark {
+  --background: oklch(0.145 0 0);
+  --foreground: oklch(0.985 0 0);
+  --card: oklch(0.205 0 0);
+  --card-foreground: oklch(0.985 0 0);
+  --popover: oklch(0.205 0 0);
+  --popover-foreground: oklch(0.985 0 0);
+  --primary: oklch(0.922 0 0);
+  --primary-foreground: oklch(0.205 0 0);
+  --secondary: oklch(0.269 0 0);
+  --secondary-foreground: oklch(0.985 0 0);
+  --muted: oklch(0.269 0 0);
+  --muted-foreground: oklch(0.708 0 0);
+  --accent: oklch(0.269 0 0);
+  --accent-foreground: oklch(0.985 0 0);
+  --destructive: oklch(0.704 0.191 22.216);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.556 0 0);
+  --chart-1: oklch(0.488 0.243 264.376);
+  --chart-2: oklch(0.696 0.17 162.48);
+  --chart-3: oklch(0.769 0.188 70.08);
+  --chart-4: oklch(0.627 0.265 303.9);
+  --chart-5: oklch(0.645 0.246 16.439);
+  --sidebar: oklch(0.205 0 0);
+  --sidebar-foreground: oklch(0.985 0 0);
+  --sidebar-primary: oklch(0.488 0.243 264.376);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.269 0 0);
+  --sidebar-accent-foreground: oklch(0.985 0 0);
+  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-ring: oklch(0.556 0 0);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+/* A11y: honor the OS-level "reduce motion" preference globally (WCAG 2.1
+   2.3.3 / EN 301 549). Buttons already carry motion-reduce:transition-none;
+   this rule extends the guarantee to every transition/animation in the app
+   — the calculator stays fully usable with animations effectively off. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* v1.2.0 — Responsive calculator structure.
+   Landscape phones (and any short viewport) get a COMPACT layout so the
+   whole calculator fits without scrolling: page chrome (header/footer/main
+   padding) shrinks, display type tightens, keys drop to 40px and grids
+   reflow (see below). Portrait phones, tablets and desktops keep the roomy
+   44px layout — Tailwind's orientation variants can't see viewport HEIGHT,
+   so this is a plain media query.
+   These rules are unlayered, so they win over the layered Tailwind
+   utilities (min-h-11, gap-2/sm:gap-3, p-4/sm:p-5, py-6/sm:py-10, text-*). */
+@media (orientation: landscape) and (max-height: 620px) {
+  /* --- page chrome: give the keypad the viewport --- */
+  main {
+    padding-top: 0.375rem;
+    padding-bottom: 0.375rem;
+  }
+  .calc-page-header > div {
+    padding-top: 0.25rem;
+    padding-bottom: 0.25rem;
+  }
+  .calc-page-footer {
+    display: none;
+  }
+
+  /* --- card + display --- */
+  .calc-card {
+    padding-top: 0.75rem;
+    padding-bottom: 0.75rem;
+  }
+  .calc-tabs,
+  .calc-body {
+    margin-top: 0.5rem;
+  }
+  .calc-display {
+    padding: 0.5rem 0.875rem;
+  }
+  .calc-status-row {
+    font-size: 0.6rem;
+    margin-bottom: 0;
+  }
+  .calc-display .calc-result-line {
+    font-size: 1.35rem;
+    line-height: 1.7rem;
+  }
+  .calc-secondary-line {
+    height: 1rem;
+    font-size: 0.65rem;
+  }
+
+  /* --- keys --- */
+  .calc-card button {
+    min-height: 40px;
+  }
+  .calc-tabs button {
+    min-height: 32px;
+    padding-top: 0.25rem;
+    padding-bottom: 0.25rem;
+  }
+  .calc-card .grid {
+    gap: 0.3rem;
+  }
+  /* Standard keypad reflows 4 -> 8 columns (8 rows of keys become 4): the
+     wide "=" button spans half a row and completes the grid. The card also
+     widens so the 8 columns have room, and the "=" key drops its tall fixed
+     height (h-14 -> 44px) so the last row aligns with its neighbours. */
+  .calc-keypad-standard {
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+  }
+  .calc-mode-standard {
+    max-width: 40rem;
+  }
+  .calc-keypad-standard .calc-eq {
+    height: 44px;
+    font-size: 1.125rem;
+  }
+  /* Scientific function panel reflows 5 -> 6 columns (30 keys: 6 rows
+     become 5), so the side-by-side layout fits a short landscape screen. */
+  .calc-keypad-functions {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+}
+
+/* v1.2.0 — the main display line scrolls horizontally (tail of the entry
+   kept visible) instead of wrapping mid-number; hide its scrollbar so it
+   reads like a physical calculator strip. */
+.calc-main-line {
+  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none; /* legacy Edge */
+}
+.calc-main-line::-webkit-scrollbar {
+  display: none; /* Chromium (the app's QA + default browser target) */
+}

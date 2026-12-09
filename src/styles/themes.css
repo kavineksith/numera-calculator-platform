@@ -1,0 +1,58 @@
+/* src/styles/themes.css
+   Default (Light) theme tokens as CSS custom properties for the calculator
+   surface.
+
+   CFG-05 fix: the ten hardcoded [data-theme="…"] blocks are GONE. Theme
+   definitions now live in exactly one place — theme-service.ts — and every
+   theme (built-in or custom) is applied at runtime as inline CSS variables
+   from its stored configuration (see src/lib/theme-vars.ts). This block is
+   only the fallback before the first theme is applied.
+
+   Accessibility attribute styles (reduced motion / large text) are driven by
+   the accessibility settings (INT-02).
+*/
+
+:root {
+  --calc-bg: #f8fafc;
+  --calc-surface: #ffffff;
+  --calc-btn: #f1f5f9;
+  --calc-btn-operator: #10b981;
+  --calc-btn-operator-fg: #ffffff;
+  --calc-btn-function: #e2e8f0;
+  --calc-btn-memory: #f59e0b;
+  --calc-btn-memory-fg: #ffffff;
+  --calc-btn-destructive: #ef4444;
+  --calc-btn-destructive-fg: #ffffff;
+  --calc-display-bg: #0f172a;
+  --calc-display-fg: #e2e8f0;
+  --calc-text: #0f172a;
+  --calc-accent: #10b981;
+  --calc-accent-fg: #ffffff;
+  --calc-border: #e2e8f0;
+  --calc-radius: 16px;
+  --calc-blur: 0px;
+  --calc-transparency: 1;
+  --calc-font: system-ui, sans-serif;
+  --calc-display-font: ui-monospace, monospace;
+  --calc-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+/* INT-02: accessibility.accessibility settings */
+[data-reduce-motion="true"] * {
+  transition-duration: 0.01ms !important;
+  animation-duration: 0.01ms !important;
+}
+
+[data-large-text="true"] {
+  --calc-display-size: 44px;
+  font-size: 1.05rem;
+}
+
+[data-display-appearance="classic-lcd"] .calc-result-line {
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+[data-display-appearance="minimal"] .calc-result-line {
+  font-weight: 500;
+}

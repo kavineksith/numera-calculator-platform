@@ -1,0 +1,23 @@
+# Caddyfile — Numera Calculator Platform
+#
+# SEC-06/CFG-01 fix: the previous file contained a development-sandbox
+# artifact that proxied to ARBITRARY localhost ports via a query parameter
+# (?XTransformPort=…) — an open-proxy/SSRF primitive that must never ship.
+# This file is now a plain reverse proxy in front of the Next.js server.
+
+:81 {
+	# Optional hardening headers (the app also sets its own via the proxy/middleware).
+	header {
+		X-Content-Type--Options nosniff
+		Referrer-Policy strict-origin-when-cross-origin
+	}
+
+	# Serve the standalone Next.js server (npm run build && npm start).
+	reverse_proxy localhost:3000
+}
+
+# Production with TLS — replace the domain and uncomment:
+# calc.example.com {
+# 	encode gzip
+# 	reverse_proxy localhost:3000
+# }
